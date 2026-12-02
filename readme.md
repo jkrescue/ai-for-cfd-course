@@ -1,16 +1,21 @@
 # AI for CFD · PhysicsNeMo 实战
 
-面向 CFD 工程实践的中文 Notebook 课程。以圆柱尾流和稳态方腔流为例，从 Warp 数值求解出发，完成代理模型训练、基准评测、不确定性量化、主动学习和推理部署。
+以圆柱尾流和稳态方腔流为例，学习 Warp 数值求解和 CFD 代理模型的训练、评测、区间校准、主动学习与部署。
 
 [课程导航](00_course_start.ipynb) · [课程简介](COURSE_BRIEF.md) · [教学大纲](AI_for_CFD_course_extend.md)
 
 [快速开始](#快速开始) · [镜像选择](#镜像选择) · [访问 JupyterLab](#访问-jupyterlab) · [数据与实验产物](#数据与实验产物) · [维护与排障](#维护与排障)
 
+[![NVIDIA PhysicsNeMo 26.11](https://img.shields.io/badge/PhysicsNeMo-26.11-335511?style=flat-square&logo=nvidia&logoColor=white)](https://docs.nvidia.com/physicsnemo/26.11/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-9C2D19?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Docker Compose](https://img.shields.io/badge/Docker%20Compose-115585?style=flat-square&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+[![JupyterLab](https://img.shields.io/badge/JupyterLab-9B4313?style=flat-square&logo=jupyter&logoColor=white)](https://jupyterlab.readthedocs.io/)
+
 ## 快速开始
 
-在带 **NVIDIA GPU 的 Linux 主机**上运行。需要兼容 PhysicsNeMo 26.11 的 NVIDIA 驱动、NVIDIA Container Toolkit、Docker Engine 和 **Docker Compose 2.30+**。使用有 Docker 权限的普通用户。 [NVIDIA Container Toolkit 安装指南](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+使用带 **NVIDIA GPU 的 Linux 主机**和有 Docker 权限的普通用户。需要兼容 PhysicsNeMo 26.11 的 NVIDIA 驱动、NVIDIA Container Toolkit、Docker Engine 和 **Compose 2.30+**。 [NVIDIA Container Toolkit 安装指南](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
 
-在 GPU 主机上检查环境，并获取课程源码。
+在 GPU 主机上检查环境。
 
 ```bash
 nvidia-smi
@@ -25,11 +30,11 @@ git clone https://github.com/jkrescue/ai-for-cfd-course.git courseExtend
 cd courseExtend
 ```
 
-克隆私有仓库需要有访问权限的 GitHub 账号。已有课程文件时，直接进入课程目录，例如 `cd ~/workspace/cfdCourse/courseExtend`。后续 GPU 主机命令均从该目录运行。
+克隆需要私有仓库访问权限。已有文件可直接进入课程目录，例如 `cd ~/workspace/cfdCourse/courseExtend`。
 
 ## 镜像选择
 
-以 `docker version` 输出的 **Docker 服务端平台**为准。选定一条路径准备镜像。
+按 `docker version` 返回的服务端平台选择镜像。
 
 | GPU 主机 | Docker 平台 | 起步方式 |
 |---|---|---|
@@ -38,11 +43,11 @@ cd courseExtend
 | 离线主机 | `linux/amd64` 或 `linux/arm64` | [加载授课方提供的同架构镜像包](#加载离线镜像包) |
 
 > [!IMPORTANT]
-> Docker Hub 目前提供 ARM64 课程成品。x86_64 主机可从支持 AMD64 的 PhysicsNeMo 26.11 基础镜像构建，或使用授课方提供的 AMD64 成品。 [Docker Hub 课程镜像](https://hub.docker.com/r/jkres/ai-for-cfd-course/tags) · [NVIDIA NGC 基础镜像](https://catalog.ngc.nvidia.com/orgs/nvidia/physicsnemo/containers/physicsnemo/26.11)
+> Docker Hub 目前只提供 ARM64 课程镜像。NGC 基础镜像同时支持 AMD64 和 ARM64。 [Docker Hub 课程镜像](https://hub.docker.com/r/jkres/ai-for-cfd-course/tags) · [NVIDIA NGC 基础镜像](https://catalog.ngc.nvidia.com/orgs/nvidia/physicsnemo/containers/physicsnemo/26.11)
 
 ### 从源码构建镜像
 
-在目标架构的联网 GPU 主机上执行。基础镜像的摘要同时包含 AMD64 和 ARM64 两个平台。Dockerfile 安装课程依赖并固定 PhysicsNeMo-CFD 的版本。基础镜像下载约 15 GB，此外需预留镜像解包、构建缓存和数据空间。
+在目标 GPU 主机的课程目录执行。下列摘要固定 NGC 基础镜像，Dockerfile 固定 PhysicsNeMo-CFD 版本。基础镜像约 15 GB，另需解包、缓存和数据空间。
 
 ```bash
 COURSE_PLATFORM="$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')"
@@ -53,7 +58,7 @@ docker pull --platform "$COURSE_PLATFORM" "$PHYSICSNEMO_IMAGE" &&
   docker compose build course
 ```
 
-确认下面的输出与主机平台一致。x86_64 主机应显示 `linux/amd64`。随后进入 [JupyterLab 启动步骤](#访问-jupyterlab)。
+核对输出与主机架构一致，x86_64 应显示 `linux/amd64`。
 
 ```bash
 docker image inspect ai-for-cfd-course:26.11-r1 --format '{{.Os}}/{{.Architecture}}'
@@ -61,7 +66,7 @@ docker image inspect ai-for-cfd-course:26.11-r1 --format '{{.Os}}/{{.Architectur
 
 ### 拉取课程镜像
 
-在 ARM64 主机执行。通过摘要固定公开镜像，再为 Compose 添加课程本地标签。
+ARM64 主机按摘要拉取，再添加 Compose 使用的本地标签。
 
 ```bash
 COURSE_REF='docker.io/jkres/ai-for-cfd-course@sha256:eceb1a4b6560447e3be7fc9ee6aa8d060d2788516237cb58cf4ae397b189e7e3'
@@ -69,7 +74,7 @@ docker pull --platform linux/arm64 "$COURSE_REF" &&
   docker image tag "$COURSE_REF" ai-for-cfd-course:26.11-r1
 ```
 
-如果授课方给出了 AMD64 课程成品，在 x86_64 主机执行下面的命令并输入所提供的完整镜像引用。拉取后进入 [JupyterLab 启动步骤](#访问-jupyterlab)。
+如果授课方提供 AMD64 成品，在 x86_64 主机输入对应镜像地址。
 
 ```bash
 read -r -p '输入 AMD64 课程镜像地址: ' COURSE_REF
@@ -91,13 +96,13 @@ docker pull --platform linux/amd64 "$COURSE_REF" &&
 bash load_course_image.sh
 ```
 
-脚本校验平台和文件，加载镜像、执行 GPU 自检并启动服务。远程连接时，在自己的电脑上先运行脚本打印的 SSH 转发命令，再打开带 token 的链接，即可[运行第 00 讲](#运行第-00-讲)。
+脚本负责校验、加载、自检和启动。远程用户在本机执行脚本打印的 SSH 命令，再打开带 token 的链接，[运行第 00 讲](#运行第-00-讲)。
 
 ## 访问 JupyterLab
 
 ### 在 GPU 主机上启动
 
-完成联网拉取或构建后，在 GPU 主机运行容器自检。自检通过后启动服务。
+拉取或构建镜像后，在课程目录执行自检和启动命令。
 
 ```bash
 export COURSE_UID="$(id -u)" COURSE_GID="$(id -g)"
@@ -107,7 +112,7 @@ docker compose run --rm --no-deps --pull never -T course python -s /opt/cfd-cour
   docker compose up -d --no-build --pull never course
 ```
 
-获取当前会话的 token。如果列表为空，等服务就绪后重试。
+获取会话 token。列表为空时稍后重试。
 
 ```bash
 docker compose exec -T course jupyter server list
@@ -124,7 +129,7 @@ ssh -o ExitOnForwardFailure=yes -N -L 18888:127.0.0.1:8888 user@gpu-host
 
 ### 运行第 00 讲
 
-打开 [00｜课程环境与导航](00_course_start.ipynb)，选择 **AI for CFD (Python 3)** 内核，执行 **Run → Run All Cells**。确认基础依赖、PyTorch CPU/CUDA、Warp CUDA、PhysicsNeMo 模型与评测 API 均通过检查。再进入 [01｜圆柱尾流诊断](01_cylinder_wake.ipynb)。
+打开 [00｜课程环境与导航](00_course_start.ipynb)，选择 **AI for CFD (Python 3)** 内核并执行 **Run → Run All Cells**。各项检查通过后进入 [01｜圆柱尾流诊断](01_cylinder_wake.ipynb)。
 
 ## 数据与实验产物
 
@@ -134,9 +139,9 @@ ssh -o ExitOnForwardFailure=yes -N -L 18888:127.0.0.1:8888 user@gpu-host
 | `checkpoints/` | 授课方发放的权重。各讲自行训练的 checkpoint 写入对应的实验输出目录。 |
 | `outputs/<Notebook 文件名去掉 .ipynb>/` | 各讲生成的图、数据包、指标、权重与报告。 |
 
-课程目录挂载到容器的 `/work`。GitHub 仓库提供 Notebook、文档和环境配置，数据、发放权重及镜像归档由授课方另行提供，也可按课程步骤准备。
+课程目录挂载到容器的 `/work`。数据、权重和镜像归档可按课程步骤生成或向授课方获取。
 
-第 04 讲的默认预览用于检查数据布局。训练或评测前，按照附录生成所需数据包。 [第 04 讲｜尾流训练数据构建](04_cfd_data_preparation.ipynb)
+第 04 讲默认生成预览。请按附录准备训练和评测所需的数据包。 [第 04 讲｜尾流训练数据构建](04_cfd_data_preparation.ipynb)
 
 | 数据包 | 使用讲次 |
 |---|---|
@@ -160,4 +165,4 @@ docker compose logs --tail=40 course
 | 主机的 8888 端口已占用 | 启动前设置 `export COURSE_PORT=8890`。本机直连使用 8890。远程转发将目标写为 `127.0.0.1:8890`，本地浏览器仍可使用 18888。 |
 | CUDA 或模型导入检查失败 | 核对课程内核、镜像平台和 NVIDIA Container Toolkit，再运行容器自检。 |
 
-使用 `docker compose down` 停止课程服务，挂载目录中的文件会保留。维护者可在目标架构的联网 GPU 主机运行 `bash package_course_image.sh`，构建、自检并导出镜像归档、校验和及清单。按 AMD64 和 ARM64 分目录发放。 [NVIDIA 容器许可](https://developer.download.nvidia.com/licenses/NVIDIA_Deep_Learning_Container_License.pdf)
+用 `docker compose down` 停止服务。维护者可在目标架构的联网主机运行 `bash package_course_image.sh` 构建、自检并导出三份离线文件。请按 AMD64 和 ARM64 分目录发放。 [NVIDIA 容器许可](https://developer.download.nvidia.com/licenses/NVIDIA_Deep_Learning_Container_License.pdf)

@@ -1,0 +1,29 @@
+services:
+  course:
+    image: ai-for-cfd-course:26.11-r1
+    build:
+      context: .
+      args:
+        PHYSICSNEMO_IMAGE: "${PHYSICSNEMO_IMAGE:-nvcr.io/nvidia/physicsnemo/physicsnemo:26.11}"
+        PHYSICSNEMO_CFD_REF: "${PHYSICSNEMO_CFD_REF:-921f14dc2ac14c04aabffaba3290deb792379dd8}"
+    user: "${COURSE_UID:?Set COURSE_UID with id -u}:${COURSE_GID:?Set COURSE_GID with id -g}"
+    init: true
+    gpus: all
+    shm_size: "1g"
+    environment:
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+      LOGNAME: course-student
+      PYTHONUSERBASE: /work/.course-user
+      XDG_CACHE_HOME: /tmp/cfd-course-cache
+      JUPYTER_CONFIG_DIR: /tmp/cfd-jupyter-config
+      JUPYTER_DATA_DIR: /tmp/cfd-jupyter-data
+      JUPYTER_RUNTIME_DIR: /tmp/cfd-jupyter-runtime
+      IPYTHONDIR: /tmp/cfd-ipython
+      WARP_CACHE_PATH: /tmp/cfd-warp-cache
+    working_dir: /work
+    ports:
+      - "127.0.0.1:${COURSE_PORT:-8888}:8888"
+    volumes:
+      - type: bind
+        source: .
+        target: /work

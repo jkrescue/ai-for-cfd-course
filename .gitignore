@@ -1,0 +1,23 @@
+# Runtime data and experiment artifacts
+/data/
+/checkpoints/
+/outputs/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+# Exported container images and bundle metadata
+*.tar.gz
+*.tar.gz.sha256
+*.tar.gz.manifest.txt
+
+# Local environments and credentials
+/.course-user/
+/.Trash-1000/
+.env
+.env.*
+!.env.example
+.jupyter_token
+.venv/
+*.pem
+*.key

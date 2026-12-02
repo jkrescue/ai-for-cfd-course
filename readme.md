@@ -2,7 +2,7 @@
 
 以圆柱尾流和稳态方腔流为例，学习 Warp 数值求解和 CFD 代理模型的训练、评测、区间校准、主动学习与部署。
 
-[课程导航](00_course_start.ipynb) · [课程简介](COURSE_BRIEF.md) · [教学大纲](AI_for_CFD_course_extend.md)
+[课程导航](00_course_start.ipynb) · [课程简介](COURSE_BRIEF.md) · [教学大纲](AI_for_CFD_course_extend.md) · [课程配图](FIGURES.md)
 
 [快速开始](#快速开始) · [镜像选择](#镜像选择) · [访问 JupyterLab](#访问-jupyterlab) · [数据与实验产物](#数据与实验产物) · [维护与排障](#维护与排障)
 
@@ -30,7 +30,7 @@ git clone https://github.com/jkrescue/ai-for-cfd-course.git courseExtend
 cd courseExtend
 ```
 
-克隆需要私有仓库访问权限。已有文件可直接进入课程目录，例如 `cd ~/workspace/cfdCourse/courseExtend`。
+克隆需要私有仓库访问权限。下载时保留完整目录，以便 Notebook 读取 `assets/figures/` 中的配图。已有文件可直接进入课程目录，例如 `cd ~/workspace/cfdCourse/courseExtend`。
 
 ## 镜像选择
 

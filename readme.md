@@ -1,4 +1,4 @@
-# AI for CFD · PhysicsNeMo 实战
+# AI for CFD · PhysicsNeMo 
 
 以圆柱尾流、稳态方腔流和汽车外流为例，学习 Warp 数值求解和 CFD 代理模型的训练、评测、区间校准、主动学习与部署。
 

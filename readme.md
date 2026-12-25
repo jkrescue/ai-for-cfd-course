@@ -1,6 +1,6 @@
 # AI for CFD · PhysicsNeMo 实战
 
-以圆柱尾流和稳态方腔流为例，学习 Warp 数值求解和 CFD 代理模型的训练、评测、区间校准、主动学习与部署。
+以圆柱尾流、稳态方腔流和汽车外流为例，学习 Warp 数值求解和 CFD 代理模型的训练、评测、区间校准、主动学习与部署。
 
 [课程导航](00_course_start.ipynb) · [课程简介](COURSE_BRIEF.md) · [教学大纲](AI_for_CFD_course_extend.md) · [课程配图](FIGURES.md)
 
@@ -10,6 +10,31 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-9C2D19?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Docker Compose](https://img.shields.io/badge/Docker%20Compose-115585?style=flat-square&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 [![JupyterLab](https://img.shields.io/badge/JupyterLab-9B4313?style=flat-square&logo=jupyter&logoColor=white)](https://jupyterlab.readthedocs.io/)
+
+## 08B · 三维虚拟风洞｜10 分钟
+
+[下载离线风洞 HTML](https://github.com/jkrescue/ai-for-cfd-course/raw/refs/heads/main/08b_wind_tunnel.html) · [打开 08B Notebook](08b_wind_tunnel.ipynb)
+
+**Mac 或 PC**　保存 HTML 后双击，用浏览器打开即可。GitHub 网页预览只显示静态内容。下载后无需联网、GPU 或 Aero Studio 账号。
+
+**课程内体验**　在 JupyterLab 的 [00 课程导航](00_course_start.ipynb) 选择 08B，选中第一个代码单元，按 Shift + Enter。风洞会显示在单元下方。讲义已内置示例图和说明。
+
+![虚拟风洞中的汽车表面物理场与交互工具](assets/figures/08b/wind-tunnel.png)
+
+1. 选择车型和模型，拖动旋转、滚轮缩放，打开多视图观察车顶和侧面。
+2. 切换压力与壁面剪切应力，用 Probe 点击车头和车顶，记录预测值、CFD 参考值与绝对误差。
+3. 用 Slice 选择 X、Y 或 Z 轴，移动切面并翻转保留侧。截线取自车身表面，无法读取车外空间的速度场。
+4. 打开 Compare，拖动分隔线对照预测和 CFD。切换到误差场，判断差异最大的区域是否与高压区重合。
+
+三辆车使用固定来流下预计算的结果。表面采样值经插值映射到简化网格，适合观察趋势。切换车型不会启动新推理。
+
+### 08A · 从汽车几何到表面压力｜35 分钟
+
+[打开 08A Notebook](08a_drivaerml.ipynb) · [查看样本与推理脚本](assets/drivaerml197/)
+
+在共同留出样本 197 上对照 AB-UPT、GeoTransolver 和 Transolver。保留 `rerun_gpu=False`，用随仓库提供的数组复算误差并绘图。定量评测请使用这里的原始采样值。可选 GPU 推理需另备代码、网格和权重。
+
+数据来自 Neil Ashton 等人的 [DrivAerML](https://huggingface.co/datasets/neashton/drivaerml)。课程对几何和场数据做了抽样、简化及插值，衍生数据沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。模型见 [AB-UPT](https://huggingface.co/mistralai/AB-UPT)、[GeoTransolver](https://huggingface.co/nvidia/geotransolver_drivaerml) 和 [Transolver](https://huggingface.co/nvidia/transolver_drivaerml)。仓库不包含权重，使用时请遵循各模型许可。
 
 ## 快速开始
 

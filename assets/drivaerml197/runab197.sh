@@ -1,0 +1,1 @@
+docker run --rm --gpus all --shm-size=4g --entrypoint bash -v "$PWD:/work" -w /work nvcr.io/nvidia/physicsnemo/physicsnemo:26.11 -c 'export PYTHONPATH=$(echo /work/physicsnemo-cfd-*); python -u ab197.py'

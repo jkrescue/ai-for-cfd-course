@@ -1,0 +1,40 @@
+/work/physicsnemo-cfd-62fe76fc8ecf93872586d2338781cbe2b6af3bd4/physicsnemo/cfd/evaluation/models/wrappers/geotransolver/wrapper.py:66: ExperimentalFeatureWarning: You are importing from 'physicsnemo.experimental'. The APIs in this namespace are experimental, under active development, and may change without notice. Expect possible back-compatibility breaking changes and only partial test coverage.
+  from physicsnemo.experimental.models.geotransolver import GeoTransolver
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/work/forward197.py:10: PyVistaFutureWarning: The default value of `algorithm` for the filter
+`UnstructuredGrid.extract_surface` will change in the future. It currently defaults to
+`'dataset_surface'`, but will change to `None`. Explicitly set the `algorithm` keyword to
+silence this warning.
+  mesh=m.extract_cells(idx).extract_surface();mesh.cell_data["source_id"]=idx
+pyvista DataSetAttributes
+Association     : CELL
+Active Scalars  : source_id
+Active Vectors  : None
+Active Texture  : None
+Active Normals  : None
+Contains arrays :
+    CpMeanTrim              float32    (60000,)
+    pMeanTrim               float32    (60000,)
+    pPrime2MeanTrim         float32    (60000,)
+    wallShearStressMeanTrim float32    (60000, 3)
+    vtkOriginalCellIds      int64      (60000,)
+    source_id               int64      (60000,)             SCALARS
+/usr/local/lib/python3.12/dist-packages/physicsnemo/distributed/manager.py:511: UserWarning: Could not initialize using ENV, SLURM or OPENMPI methods. Assuming this is a single process job
+  warn(
+[inference:transolver] Loading surface normalization from transolver_drivaerml_surface_checkpoint/global_stats.json
+[inference:transolver] Loading checkpoint from transolver_drivaerml_surface_checkpoint
+[inference:transolver] Checkpoint loaded; model ready for inference.
+transolver loaded
+[inference:transolver] Reading case inputs (case run_197): mesh /work/run_197/input.vtp, run dir /work/run_197
+[inference:transolver] Running forward pass (predicting fields)…
+[inference:transolver] Decoding outputs (pressure + WSS to numpy)…
+transolver 1.4368259338662028 [np.float32(0.14095066), np.float32(0.27209055)]
+[inference:geotransolver] Loading surface normalization from geotransolver_drivaerml_surface_checkpoint/global_stats.json
+geotransolver loaded
+[inference:geotransolver] Reading case inputs (case run_197): mesh /work/run_197/input.vtp, run dir /work/run_197
+[inference:geotransolver] Running forward pass (predicting fields)…
+[inference:geotransolver] Decoding outputs (pressure + WSS to numpy)…
+geotransolver 2.1519411355257034 [np.float32(0.11849784), np.float32(0.25338075)]

@@ -123,3 +123,11 @@
 ![Terra 卫星观测到的瓜达卢佩岛下游云涡街](assets/figures/13/nasa-guadalupe-vortex-street.png)
 
 *图源与授权 · [NASA Earth Observatory，Joshua Stevens 使用 Terra MODIS 数据制作](https://www.nasa.gov/image-article/slice-of-glory/) · [NASA 媒体使用说明](https://www.nasa.gov/nasa-brand-center/images-and-media/) · 转为 PNG*
+
+## [08A｜从汽车几何到表面压力](08a_drivaerml.ipynb)
+
+图 1–5 由 assets/drivaerml197 内的 run_197 数组和 Notebook 绘图代码生成。依次为参考场双视图、压力误差、剪切向量误差、加权误差和区域诊断。
+
+## [08B｜AI 虚拟风洞](08b_wind_tunnel.ipynb)
+
+三维视窗、固定探针、表面剖切和四视图均来自课程自带的预计算数据。

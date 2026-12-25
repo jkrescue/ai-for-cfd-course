@@ -72,6 +72,8 @@ docker compose exec course python /opt/physicsnemo-cfd/workflows/benchmarking/ma
 | 神经算子 | [06｜FNO · 尾流频域建模](06_wake_fourier.ipynb) | 更换为 PhysicsNeMo `FNO`，复用同一网格、掩膜与损失，对比傅里叶模态、尾流细节与滚动误差。 |
 | 网格图 | [07｜MeshGraphNet · 原生网格流场预测](07_wake_mesh_messages.ipynb) | 从同一轨迹构建网格图，理解消息传递、边特征和边界节点，训练并滚动预测。 |
 | 几何感知注意力 | [08｜GeoTransolver · 几何感知流速预测](08_wake_geometry_attention.ipynb) | 用官方 `GeoTransolver` 讲物理切片及几何上下文。在与 MGN 相同的原生节点上做一步预测，通过课程包装器滚动。 |
+| 选修 | [08A｜从汽车几何到表面压力](08a_drivaerml.ipynb) | 用 DrivAerML 共同留出样本对比三套预训练权重，复算压力与剪切应力误差，检查车头局部表现。 |
+| 选修 | [08B｜AI 虚拟风洞](08b_wind_tunnel.ipynb) | 在三维汽车表面旋转、缩放、取点和剖切，切换物理量并对照 CFD。 |
 | 评测与可信度 | [09｜PhysicsNeMo-CFD · 基准评测](09_wake_benchmark.ipynb)、[10｜尾流预测区间校准](10_wake_uncertainty.ipynb) | 统一预测时域和指标。从一个主模型做集成、校准预测区间，测量覆盖率和宽度。 |
 | 数据决策 | [11｜主动学习 · CFD 工况选样](11_wake_active_learning.ipynb) | 使用相同 CFD 标注预算对比基于集成分歧的选样与随机采样。 |
 | 交付 | [12｜MeshGraphNet · 命令行推理部署](12_wake_deployment.ipynb)、[13｜结课项目 · 代理模型验收](13_wake_capstone.ipynb) | 部署同一个主模型，在未见轨迹上验证预测时域、区间与端到端延迟。 |
@@ -227,6 +229,16 @@ PINN 直接使用 PhysicsNeMo 的模型和符号 PDE API。后续四种代理模
 独立的 GeoTransolver Notebook 从第 04 讲读取原生节点和速度，以持续性预测为基线训练 [GeoTransolver](https://docs.nvidia.com/physicsnemo/26.11/physicsnemo/api/models/geotransolver.html)，讲解几何感知注意力在节点上的作用。GeoTransolver 的一步推进通过课程包装器实现，时间滚动由外层调用，先验证二维坐标、批处理和短滚动。课堂完成小规模实验，并提供经过验证的权重供长时域对比。
 
 **交付。** GeoTransolver 训练曲线、可重载 checkpoint 及单步和短滚动预测结果。
+
+## 08A｜从汽车几何到表面压力（选修，35 分钟）
+
+[08A｜从汽车几何到表面压力](08a_drivaerml.ipynb)　用 DrivAerML 共同留出样本对比三套预训练权重，复算压力与剪切应力误差，检查车头局部表现。
+
+选车与读图 7 分钟，加载权重与前向流程 8 分钟，误差诊断 13 分钟，车头验收练习 7 分钟。使用预先计算的场值即可完成全部判读。提交区域误差图、等权与面积加权指标及带阈值的结论。本讲不纳入圆柱尾流模型的跨步排名。
+
+## 08B｜AI 虚拟风洞（选修，10 分钟）
+
+[08B｜AI 虚拟风洞](08b_wind_tunnel.ipynb) · [全屏体验](08b_wind_tunnel.html)　在三维汽车表面旋转、缩放、取点和剖切，切换物理量并对照 CFD。
 
 ## 09｜PhysicsNeMo-CFD · 基准评测
 

@@ -4,7 +4,7 @@
 
 ## 基础课程
 
-课程包含 00–13 和选修 02A，共 15 份 Notebook。
+课程包含 00–13 和选修 02A、08A、08B，共 17 份 Notebook。
 
 | 讲次 | 学员完成的任务 |
 |---|---|
@@ -17,12 +17,14 @@
 
 ## 模型训练、评测与部署
 
-主线为 00–13 共 14 讲，每讲约 30–40 分钟，编排预算约 8 小时 20 分钟。02A 另计约 35 分钟。课堂完成短实验与结果判读，完整训练和大数据准备安排在课前或课后。
+主线为 00–13 共 14 讲，每讲约 30–40 分钟，编排预算约 8 小时 20 分钟。02A 与 08A 各另计约 35 分钟，08B 约 10 分钟。课堂完成短实验与结果判读，完整训练和大数据准备安排在课前或课后。
 
 | 讲次 | 教学内容与预期产出 |
 |---|---|
 | [05｜U-Net · 尾流时序预测](05_wake_convolution.ipynb) · [06｜FNO · 尾流频域建模](06_wake_fourier.ipynb) | 用规则网格上的十帧历史预测下一帧，再滚动评估未来 1、10、20 步。 |
 | [07｜MeshGraphNet · 原生网格流场预测](07_wake_mesh_messages.ipynb) · [08｜GeoTransolver · 几何感知流速预测](08_wake_geometry_attention.ipynb) | 直接使用原生节点，用 MeshGraphNet 和 GeoTransolver 分别训练与滚动预测。 |
+| [08A｜从汽车几何到表面压力](08a_drivaerml.ipynb) | 用 DrivAerML 共同留出样本对比三套预训练权重，复算压力与剪切应力误差，检查车头局部表现。 |
+| [08B｜AI 虚拟风洞](08b_wind_tunnel.ipynb) | 在三维汽车表面旋转、缩放、取点和剖切，切换物理量并对照 CFD。 |
 | [09｜PhysicsNeMo-CFD · 基准评测](09_wake_benchmark.ipynb) | 用 PhysicsNeMo-CFD 核对速度 L2，在共同原生采样点上比较模型和持续性基线。 |
 | [10｜尾流预测区间校准](10_wake_uncertainty.ipynb) · [11｜主动学习 · CFD 工况选样](11_wake_active_learning.ipynb) | 校准探针预测区间，以相同的增量标注预算比较不确定性和随机选样。 |
 | [12｜MeshGraphNet · 命令行推理部署](12_wake_deployment.ipynb) · [13｜结课项目 · 代理模型验收](13_wake_capstone.ipynb) | 导出推理包，在结课留出轨迹上检查误差、覆盖、延迟和 CFD 复核条件。 |
